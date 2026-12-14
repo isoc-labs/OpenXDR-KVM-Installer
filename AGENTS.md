@@ -80,3 +80,7 @@ Tool-specific adapters may change syntax but must not weaken these rules.
 - DRY_RUN must never perform real system changes; destructive operations require explicit warnings and confirmation.
 - Installer STEP ordering/identity, persistent state/config compatibility, Cancel/ESC semantics, image-source decision boundaries, and read-only validation behavior are compatibility contracts.
 - Changes to installer behavior must identify the affected invariant and show backward-compatibility evidence.
+
+## Component language selection and resource efficiency
+
+- Before new or materially redesigned performance-sensitive production components (throughput, latency, CPU, memory, concurrency or footprint), prefer Rust. In this repository consider resource-sensitive installation helpers and native services, if introduced. Justify another language in the existing design/ADR/Work Packet and verify representative resource budgets. Python remains appropriate for scripts, orchestration, tests, research/ML and suitable glue; do not choose it for a production hot path merely for coding speed. Profile existing code before migration; avoid blanket rewrites. Preserve project constraints, interfaces, tests and deployment/rollback. See [Engineering System DESIGN.md at 870b081c](https://github.com/datarelay-labs/engineering-system/blob/870b081c2d6e684541d2fb99067dd20b6379908e/standards/DESIGN.md). This is a scoped policy addition, not a managed baseline upgrade.
